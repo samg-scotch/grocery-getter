@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meal Plan - Week of March 9-15, 2026</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2d6a4f;
+    --accent-light: #e9f5ee;
+    --border: #e5e5e0;
+    --warm: #f4ede4;
+    --dinner-accent: #1b4965;
+    --dinner-accent-bg: #e8f0f5;
+    --weekend: #c45d1a;
+    --weekend-bg: #fef3eb;
+    --freshness: #b45309;
+    --freshness-bg: #fef3c7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  header .subtitle { color: var(--muted); font-size: 0.95rem; }
+
+  .quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-card .number { font-size: 1.75rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .stat-card .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .day-header {
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+    font-size: 1rem;
+    background: var(--warm);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .day-header .date { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+
+  .day-header.weekend { background: var(--weekend-bg); }
+
+  .meal-section {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meal-section:last-child { border-bottom: none; }
+
+  .meal-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin-bottom: 0.35rem; }
+  .meal-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .meal-details { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem; }
+
+  .meal-macros {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .macro-pill { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 100px; font-weight: 500; }
+  .macro-protein { background: var(--accent-light); color: var(--accent); }
+  .macro-carbs { background: var(--dinner-accent-bg); color: var(--dinner-accent); }
+  .macro-fiber { background: var(--warm); color: #8a6d3b; }
+
+  .freshness-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    background: var(--freshness-bg);
+    color: var(--freshness);
+  }
+
+  .eat-out {
+    padding: 1rem 1.25rem;
+    text-align: center;
+    color: var(--weekend);
+    font-weight: 600;
+    font-size: 1rem;
+    background: var(--weekend-bg);
+  }
+
+  .eat-out .sub { font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+
+  /* ===== GROCERY LIST ===== */
+  .grocery-section {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border);
+  }
+
+  .grocery-section h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  .grocery-section .section-subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.25rem; }
+
+  .grocery-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .grocery-counter { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+  .grocery-counter .count-num { color: var(--accent); font-size: 1.1rem; }
+
+  .toolbar-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover { background: var(--warm); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: #245a42; }
+
+  .filter-tabs { display: flex; gap: 0.35rem; margin-bottom: 1rem; flex-wrap: wrap; }
+
+  .filter-tab {
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--muted);
+  }
+
+  .filter-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .grocery-category {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+
+  .category-header {
+    padding: 0.65rem 1rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    background: var(--warm);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .category-header .cat-count { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+  .category-items { padding: 0.25rem 0; }
+
+  .grocery-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid var(--bg);
+    transition: opacity 0.2s ease;
+  }
+
+  .grocery-item:last-child { border-bottom: none; }
+  .grocery-item.unchecked { opacity: 0.4; }
+  .grocery-item.unchecked .item-name, .grocery-item.unchecked .item-detail { text-decoration: line-through; }
+
+  .grocery-item input[type="checkbox"] {
+    margin-top: 0.2rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .item-info { flex: 1; min-width: 0; }
+  .item-name { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .item-detail { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+  .badge-costco {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    background: #d63b0e;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+
+  .badge-costco svg { width: 10px; height: 10px; fill: currentColor; }
+
+  .item-meals { display: flex; gap: 0.25rem; flex-wrap: wrap; margin-top: 0.25rem; }
+
+  .meal-ref {
+    font-size: 0.68rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background: var(--dinner-accent-bg);
+    color: var(--dinner-accent);
+    font-weight: 500;
+  }
+
+  .cart-output {
+    display: none;
+    margin-top: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .cart-output.visible { display: block; }
+
+  .cart-output-header {
+    padding: 0.75rem 1rem;
+    background: var(--accent-light);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cart-output-header h3 { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+
+  .cart-output-body {
+    padding: 1rem;
+    font-size: 0.85rem;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    white-space: pre-wrap;
+    max-height: 400px;
+    overflow-y: auto;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .copy-feedback { font-size: 0.78rem; color: var(--accent); font-weight: 600; opacity: 0; transition: opacity 0.2s; }
+  .copy-feedback.show { opacity: 1; }
+
+  .qty-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .qty-btn {
+    width: 28px; height: 28px; border: none; background: var(--bg); color: var(--text);
+    font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; transition: background 0.1s; line-height: 1; padding: 0;
+  }
+
+  .qty-btn:hover { background: var(--warm); }
+  .qty-btn:active { background: var(--border); }
+
+  .qty-value {
+    width: 32px; height: 28px; border: none;
+    border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--text);
+    background: var(--card); -moz-appearance: textfield; padding: 0;
+  }
+
+  .qty-value::-webkit-outer-spin-button, .qty-value::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  .grocery-item.unchecked .qty-controls { opacity: 0.3; pointer-events: none; }
+  .item-row-top { display: flex; align-items: center; gap: 0.5rem; }
+
+  /* Weekly Staples */
+  .staples-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px dashed var(--border); }
+  .staples-section h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.15rem; color: var(--dinner-accent); }
+  .staples-section .section-subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+  .staples-section .category-header { background: var(--dinner-accent-bg); color: var(--dinner-accent); font-size: 0.85rem; }
+  .staples-section .category-header .cat-count { color: var(--dinner-accent); opacity: 0.6; }
+  .staples-section .grocery-item { opacity: 1; transition: opacity 0.2s ease; }
+  .staples-section .grocery-item.unchecked { opacity: 0.35; }
+  .staples-section .grocery-item.unchecked .item-name, .staples-section .grocery-item.unchecked .item-detail { text-decoration: line-through; color: var(--muted); }
+
+  .badge-staple {
+    display: inline-flex; align-items: center; font-size: 0.62rem; font-weight: 700;
+    padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--dinner-accent-bg);
+    color: var(--dinner-accent); text-transform: uppercase; letter-spacing: 0.03em; flex-shrink: 0;
+  }
+
+  @media print {
+    body { padding: 0; max-width: 100%; }
+    .grocery-section, .staples-section, .grocery-toolbar, .filter-tabs, .cart-output, header, footer { display: none !important; }
+    .day-card { break-inside: avoid; page-break-inside: avoid; }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0.5rem; }
+    header { padding: 1.5rem 0.5rem 1rem; }
+    .quick-stats { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+    .stat-card { padding: 0.75rem 0.5rem; }
+    .stat-card .number { font-size: 1.4rem; }
+    .grocery-toolbar { flex-direction: column; align-items: stretch; text-align: center; }
+    .toolbar-buttons { justify-content: center; }
+    .grocery-item { padding: 0.55rem 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Weekly Meal Plan</h1>
+  <div class="subtitle">March 9 - 15, 2026 &middot; Mediterranean Pescatarian &middot; 3 servings</div>
+</header>
+
+<div class="quick-stats">
+  <div class="stat-card">
+    <div class="number">34</div>
+    <div class="label">Unique Plants</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">12</div>
+    <div class="label">Dinners + Lunches</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">~30g</div>
+    <div class="label">Avg Protein / Meal</div>
+  </div>
+  <div class="stat-card" id="cost-card">
+    <div class="number" id="cost-estimate">--</div>
+    <div class="label">Est. Cart Total</div>
+    <div style="font-size: 0.65rem; color: var(--muted); margin-top: 0.15rem;">approx. prices</div>
+  </div>
+</div>
+
+<!-- ==================== MONDAY ==================== -->
+<div class="day-card">
+  <div class="day-header">Monday <span class="date">March 9</span></div>
+  <div class="meal-section">
+    <div class="meal-label">Breakfast &nbsp;<span class="freshness-badge">~10 min</span></div>
+    <div class="meal-name">Smoked Salmon Toast</div>
+    <div class="meal-details">Dave's Killer Bread, smoked salmon (on hand), lactose-free cream cheese, capers, everything bagel seasoning, sliced cucumber. Fermented: kefir on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~25g protein</span>
+      <span class="macro-pill macro-carbs">~28g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Lunch &nbsp;<span class="freshness-badge">~10 min</span></div>
+    <div class="meal-name">Green Goddess Salad + White Beans</div>
+    <div class="meal-details">Taylor Farms Green Goddess kit (weekly staple) tossed with canned cannellini beans and hemp seeds for protein. Fermented: kombucha (weekly staple).</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~20g protein</span>
+      <span class="macro-pill macro-carbs">~24g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Dinner &nbsp;<span class="freshness-badge">~30 min</span></div>
+    <div class="meal-name">Lemon Herb Cod with Roasted Broccoli &amp; Farro</div>
+    <div class="meal-details">Pan-seared cod (on hand from Costco) with lemon, garlic, dill; roasted broccoli florets; warm farro pilaf with parsley. Fermented: sauerkraut on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~38g protein</span>
+      <span class="macro-pill macro-carbs">~35g carbs</span>
+      <span class="macro-pill macro-fiber">~8g fiber</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TUESDAY ==================== -->
+<div class="day-card">
+  <div class="day-header">Tuesday <span class="date">March 10</span></div>
+  <div class="meal-section">
+    <div class="meal-label">Breakfast &nbsp;<span class="freshness-badge">~15 min</span></div>
+    <div class="meal-name">Kodiak Cakes Protein Pancakes + Blueberries</div>
+    <div class="meal-details">Kodiak Cakes Power Cakes (buttermilk), fresh blueberries (weekly staple), drizzle of maple syrup. Fermented: kefir on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~24g protein</span>
+      <span class="macro-pill macro-carbs">~38g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Lunch &nbsp;<span class="freshness-badge">~10 min</span></div>
+    <div class="meal-name">Mediterranean Tuna Salad Wraps</div>
+    <div class="meal-details">Canned tuna, white beans, Kalamata olives, red onion, lemon-olive oil dressing in whole wheat tortillas. Fermented: sauerkraut on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~30g protein</span>
+      <span class="macro-pill macro-carbs">~32g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Dinner &nbsp;<span class="freshness-badge">Use within 3 days (fresh kale/celery) &middot; ~35 min</span></div>
+    <div class="meal-name">Healing Chickpea, White Bean &amp; Kale Soup + Egg</div>
+    <div class="meal-details">Double chickpeas + cannellini beans (no orzo), kale, carrots, celery, garlic, turmeric, ginger, lemon. Poached egg on top. Big batch -- makes leftovers for Wednesday lunch. Fermented: kimchi on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~30g protein</span>
+      <span class="macro-pill macro-carbs">~40g carbs</span>
+      <span class="macro-pill macro-fiber">~12g fiber</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WEDNESDAY ==================== -->
+<div class="day-card">
+  <div class="day-header">Wednesday <span class="date">March 11</span></div>
+  <div class="meal-section">
+    <div class="meal-label">Breakfast &nbsp;<span class="freshness-badge">~10 min</span></div>
+    <div class="meal-name">Scrambled Eggs with Spinach &amp; Feta</div>
+    <div class="meal-details">Eggs (on hand), sauteed baby spinach, crumbled feta, whole grain toast. Fermented: sauerkraut on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~26g protein</span>
+      <span class="macro-pill macro-carbs">~22g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Lunch</div>
+    <div class="meal-name">Leftover Soup + Triscuits &amp; Hummus</div>
+    <div class="meal-details">Tuesday's chickpea kale soup reheated, Triscuits (weekly staple) with Sabra hummus. Fermented: kombucha.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~28g protein</span>
+      <span class="macro-pill macro-carbs">~42g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Dinner &nbsp;<span class="freshness-badge">Use by day 3 (fresh salmon) &middot; ~30 min</span></div>
+    <div class="meal-name">Sheet Pan Salmon with Roasted Sweet Potatoes &amp; Brussels Sprouts</div>
+    <div class="meal-details">Salmon fillets, sweet potatoes, Brussels sprouts, olive oil, garlic, lemon, herbs. Fermented: kimchi on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~38g protein</span>
+      <span class="macro-pill macro-carbs">~32g carbs</span>
+      <span class="macro-pill macro-fiber">~8g fiber</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== THURSDAY ==================== -->
+<div class="day-card">
+  <div class="day-header">Thursday <span class="date">March 12</span></div>
+  <div class="meal-section">
+    <div class="meal-label">Breakfast &nbsp;<span class="freshness-badge">~10 min</span></div>
+    <div class="meal-name">Overnight Oats</div>
+    <div class="meal-details">Rolled oats, soy milk (weekly staple), chia seeds, blueberries (weekly staple), almond butter, honey. Prep night before, grab and go. Fermented: kefir stirred in.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~22g protein</span>
+      <span class="macro-pill macro-carbs">~42g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Lunch &nbsp;<span class="freshness-badge">~10 min</span></div>
+    <div class="meal-name">Black Bean Quesadillas + Guac Cups</div>
+    <div class="meal-details">Black beans (on hand), shredded cheese, whole wheat tortillas, salsa, guacamole cups. Quick and kid-friendly. Fermented: kombucha.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~22g protein</span>
+      <span class="macro-pill macro-carbs">~36g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Dinner &nbsp;<span class="freshness-badge">Frozen shrimp (any day) &middot; ~20 min</span></div>
+    <div class="meal-name">Shrimp Stir-Fry with Sesame Ginger Vegetables &amp; Brown Rice</div>
+    <div class="meal-details">Frozen shrimp (on hand), snap peas, bell pepper, carrots, garlic, ginger, sesame oil, tamari, brown rice. Fermented: kimchi on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~32g protein</span>
+      <span class="macro-pill macro-carbs">~38g carbs</span>
+      <span class="macro-pill macro-fiber">~6g fiber</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FRIDAY ==================== -->
+<div class="day-card">
+  <div class="day-header">Friday <span class="date">March 13</span></div>
+  <div class="meal-section">
+    <div class="meal-label">Breakfast &nbsp;<span class="freshness-badge">~10 min</span></div>
+    <div class="meal-name">Kashi GO Cereal + Kefir + Hard Boiled Egg</div>
+    <div class="meal-details">Kashi GO cereal (weekly staple) with Lifeway kefir (weekly staple) and Fairlife milk. Hard boiled egg on the side. Fermented: kefir.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~24g protein</span>
+      <span class="macro-pill macro-carbs">~38g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Lunch &nbsp;<span class="freshness-badge">~15 min (use leftover farro)</span></div>
+    <div class="meal-name">Lentil &amp; Roasted Veggie Bowl</div>
+    <div class="meal-details">Red lentils, roasted cauliflower, cherry tomatoes, cucumber, tahini dressing, farro. Fermented: kombucha (weekly staple).</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~24g protein</span>
+      <span class="macro-pill macro-carbs">~38g carbs</span>
+      <span class="macro-pill macro-fiber">~14g fiber</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Dinner &nbsp;<span class="freshness-badge">Use within 5 days (zucchini) &middot; ~30 min</span></div>
+    <div class="meal-name">Impossible Meat Bolognese with Whole Grain Pasta</div>
+    <div class="meal-details">Impossible ground, crushed tomatoes, garlic, basil, oregano, whole grain spaghetti, roasted zucchini on the side. Fermented: sauerkraut on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~34g protein</span>
+      <span class="macro-pill macro-carbs">~45g carbs</span>
+      <span class="macro-pill macro-fiber">~8g fiber</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SATURDAY ==================== -->
+<div class="day-card">
+  <div class="day-header weekend">Saturday <span class="date">March 14</span></div>
+  <div class="meal-section">
+    <div class="meal-label">Lunch &nbsp;<span class="freshness-badge">~10 min</span></div>
+    <div class="meal-name">Quick Freezer Lunch (from home)</div>
+    <div class="meal-details">Choose from: Beyond burgers, salmon burgers, Impossible chicken nuggets, Madras lentil packets + rice packets. All on hand, no new groceries needed. Fermented: kombucha (weekly staple).</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~24g protein</span>
+      <span class="macro-pill macro-carbs">~30g carbs</span>
+    </div>
+  </div>
+  <div class="eat-out">
+    Date Night Out<br>
+    <span class="sub">No dinner planned -- enjoy!</span>
+  </div>
+</div>
+
+<!-- ==================== SUNDAY ==================== -->
+<div class="day-card">
+  <div class="day-header weekend">Sunday <span class="date">March 15</span></div>
+  <div class="meal-section">
+    <div class="meal-label">Breakfast &nbsp;<span class="freshness-badge">~15 min</span></div>
+    <div class="meal-name">Tofu Veggie Scramble</div>
+    <div class="meal-details">Crumbled tofu (on hand), turmeric, bell pepper, spinach, mushrooms, nutritional yeast, whole grain toast. Fermented: kefir on the side.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~28g protein</span>
+      <span class="macro-pill macro-carbs">~24g carbs</span>
+    </div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Lunch &nbsp;<span class="freshness-badge">~5 min</span></div>
+    <div class="meal-name">Leftovers</div>
+    <div class="meal-details">Choose from any remaining portions from the week. Fermented: kombucha (weekly staple).</div>
+  </div>
+  <div class="meal-section">
+    <div class="meal-label">Dinner &nbsp;<span class="freshness-badge">Tempeh shelf-stable &middot; ~35 min</span></div>
+    <div class="meal-name">Crispy Baked Tempeh Bowls</div>
+    <div class="meal-details">Marinated tempeh (tamari, maple, garlic), brown rice, steamed broccoli, pickled red cabbage, sesame-ginger drizzle. Fermented: pickled cabbage + kimchi.</div>
+    <div class="meal-macros">
+      <span class="macro-pill macro-protein">~34g protein</span>
+      <span class="macro-pill macro-carbs">~38g carbs</span>
+      <span class="macro-pill macro-fiber">~10g fiber</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FERMENTED FOOD TRACKER ==================== -->
+<div style="margin-top: 2rem; padding: 1.25rem; background: var(--accent-light); border-radius: 12px; border: 1px solid var(--border);">
+  <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--accent); margin-bottom: 0.75rem;">Fermented Foods Tracker (3 servings/day goal)</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; font-size: 0.82rem;">
+    <div><strong>Mon:</strong> Kefir, Kombucha, Sauerkraut</div>
+    <div><strong>Tue:</strong> Kefir, Sauerkraut, Kimchi</div>
+    <div><strong>Wed:</strong> Sauerkraut, Kombucha, Kimchi</div>
+    <div><strong>Thu:</strong> Kefir, Kombucha, Kimchi</div>
+    <div><strong>Fri:</strong> Kefir, Kombucha, Sauerkraut</div>
+    <div><strong>Sat:</strong> Kefir, Kombucha, Kimchi</div>
+    <div><strong>Sun:</strong> Kefir, Kombucha, Kimchi</div>
+  </div>
+  <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem;">Sources: Lifeway kefir (staple), Humm kombucha (staple), sauerkraut (grocery list), kimchi (grocery list)</div>
+</div>
+
+<!-- ==================== GROCERY LIST ==================== -->
+<div class="grocery-section" id="grocery-list">
+  <h2>Grocery Checklist</h2>
+  <div class="section-subtitle">All items going to King Soopers this week (no Costco run). Uncheck items you already have.</div>
+
+  <div class="grocery-toolbar">
+    <div class="grocery-counter"><span class="count-num" id="selected-count">0</span> / <span id="total-count">0</span> items selected &middot; <span id="cost-estimate-inline">~$--</span></div>
+    <div class="toolbar-buttons">
+      <button class="btn" id="btn-check-all">Check All</button>
+      <button class="btn" id="btn-uncheck-all">Uncheck All</button>
+      <button class="btn" id="btn-uncheck-costco">Uncheck Costco</button>
+      <button class="btn btn-primary" id="btn-generate">Generate Cart List</button>
+    </div>
+  </div>
+
+  <div class="filter-tabs" id="filter-tabs">
+    <span class="filter-tab active" data-filter="all">All Items</span>
+    <span class="filter-tab" data-filter="costco">Costco Overlap</span>
+    <span class="filter-tab" data-filter="ks-only">KS Only</span>
+  </div>
+
+  <div id="grocery-categories"></div>
+
+  <div class="cart-output" id="cart-output">
+    <div class="cart-output-header">
+      <h3>Cart List (paste into Claude Code)</h3>
+      <div>
+        <button class="btn" id="btn-copy">Copy</button>
+        <span class="copy-feedback" id="copy-feedback">Copied!</span>
+      </div>
+    </div>
+    <div class="cart-output-body" id="cart-output-body"></div>
+  </div>
+</div>
+
+<!-- ==================== WEEKLY STAPLES ==================== -->
+<div class="staples-section">
+  <h2>Weekly Staples</h2>
+  <div class="section-subtitle">Recurring items evaluated each week. All unchecked by default -- check only what you need this week.</div>
+  <div id="staples-categories"></div>
+</div>
+
+<footer style="text-align: center; padding: 2rem 0 1rem; color: var(--muted); font-size: 0.78rem;">
+  Generated March 8, 2026 &middot; Grocery Getter &middot; King Soopers #62000078
+</footer>
+
+<script>
+(function() {
+  var STORAGE_KEY = 'groceryGetter_march9_2026_v1';
+
+  // ========== MEAL PLAN INGREDIENTS ==========
+  var groceryData = [
+    {
+      category: "Seafood & Fish",
+      items: [
+        { id: "fresh-salmon", name: "Fresh salmon fillets", detail: "~1.5 lbs, skin-on", unit: "lbs", qty: 1.5, meals: ["Wed dinner"], costco: true },
+      ]
+    },
+    {
+      category: "Produce -- Vegetables",
+      items: [
+        { id: "broccoli", name: "Broccoli", detail: "large heads (~1.5 lbs)", unit: "heads", qty: 2, meals: ["Mon dinner", "Sun dinner"], costco: false },
+        { id: "kale", name: "Kale (lacinato or curly)", detail: "large bunch", unit: "bunch", qty: 1, meals: ["Tue dinner"], costco: false },
+        { id: "carrots", name: "Carrots", detail: "bunch or bag", unit: "bag", qty: 1, meals: ["Tue dinner", "Thu dinner"], costco: false },
+        { id: "celery", name: "Celery", detail: "bunch", unit: "bunch", qty: 1, meals: ["Tue dinner"], costco: false },
+        { id: "baby-spinach", name: "Baby spinach", detail: "bag (10 oz)", unit: "bag", qty: 1, meals: ["Wed breakfast", "Sun breakfast"], costco: true },
+        { id: "sweet-potatoes", name: "Sweet potatoes", detail: "medium", unit: "medium", qty: 3, meals: ["Wed dinner"], costco: true },
+        { id: "brussels-sprouts", name: "Brussels sprouts", detail: "bag (12 oz)", unit: "bag", qty: 1, meals: ["Wed dinner"], costco: false },
+        { id: "snap-peas", name: "Sugar snap peas", detail: "bag (8 oz)", unit: "bag", qty: 1, meals: ["Thu dinner"], costco: false },
+        { id: "bell-pepper", name: "Bell peppers (mixed)", detail: "", unit: "peppers", qty: 2, meals: ["Thu dinner", "Sun breakfast"], costco: false },
+        { id: "cauliflower", name: "Cauliflower", detail: "head or frozen florets", unit: "head", qty: 1, meals: ["Fri lunch"], costco: false },
+        { id: "zucchini", name: "Zucchini", detail: "medium", unit: "medium", qty: 2, meals: ["Fri dinner"], costco: false },
+        { id: "cherry-tomatoes", name: "Cherry tomatoes", detail: "pint", unit: "pint", qty: 1, meals: ["Fri lunch"], costco: false },
+        { id: "cucumber", name: "Cucumber", detail: "", unit: "cucumbers", qty: 1, meals: ["Mon breakfast", "Fri lunch"], costco: false },
+        { id: "red-onion", name: "Red onion", detail: "", unit: "onion", qty: 1, meals: ["Tue lunch"], costco: false },
+        { id: "mushrooms", name: "Mushrooms (cremini)", detail: "8 oz package", unit: "pkg", qty: 1, meals: ["Sun breakfast"], costco: false },
+        { id: "red-cabbage", name: "Red cabbage", detail: "small head (for pickling)", unit: "head", qty: 1, meals: ["Sun dinner"], costco: false },
+      ]
+    },
+    {
+      category: "Produce -- Fruit",
+      items: [
+        { id: "lemons", name: "Lemons", detail: "", unit: "lemons", qty: 4, meals: ["Mon dinner", "Tue dinner", "Thu dinner", "Fri lunch"], costco: true },
+      ]
+    },
+    {
+      category: "Produce -- Fresh Herbs",
+      items: [
+        { id: "fresh-dill", name: "Fresh dill", detail: "small bunch", unit: "bunch", qty: 1, meals: ["Mon dinner"], costco: false },
+        { id: "parsley", name: "Flat-leaf parsley", detail: "bunch", unit: "bunch", qty: 1, meals: ["Mon dinner"], costco: false },
+        { id: "fresh-basil", name: "Fresh basil", detail: "small bunch or clamshell", unit: "bunch", qty: 1, meals: ["Fri dinner"], costco: false },
+        { id: "ginger", name: "Fresh ginger root", detail: "small knob (~2 inches)", unit: "knob", qty: 1, meals: ["Tue dinner", "Thu dinner", "Sun dinner"], costco: false },
+        { id: "garlic", name: "Garlic", detail: "head", unit: "head", qty: 2, meals: ["Multiple dinners"], costco: true },
+      ]
+    },
+    {
+      category: "Dairy & Cheese",
+      items: [
+        { id: "califia-soy-milk", name: "Califia Farms Unsweetened Soy Milk", detail: "carton (64 oz)", unit: "carton", qty: 1, meals: ["Thu breakfast", "daily"], costco: false },
+        { id: "fairlife-2pct", name: "Fairlife Ultra-Filtered 2% Milk", detail: "bottle (52 oz)", unit: "bottle", qty: 1, meals: ["Cereal", "general use"], costco: false },
+        { id: "fairlife-lowfat", name: "Fairlife Ultra-Filtered Fat-Free Milk", detail: "bottle (52 oz)", unit: "bottle", qty: 1, meals: ["Cereal", "general use"], costco: false },
+        { id: "lf-cream-cheese", name: "Lactose-free cream cheese", detail: "block (8 oz)", unit: "block", qty: 1, meals: ["Mon breakfast"], costco: false },
+        { id: "feta", name: "Feta cheese", detail: "crumbled (6 oz)", unit: "container", qty: 1, meals: ["Wed breakfast"], costco: false },
+        { id: "shredded-cheese", name: "Mexican blend shredded cheese", detail: "bag (8 oz)", unit: "bag", qty: 1, meals: ["Thu lunch"], costco: false },
+      ]
+    },
+    {
+      category: "Plant Proteins & Meat Alternatives",
+      items: [
+        { id: "tempeh", name: "Tempeh", detail: "package (8 oz)", unit: "pkg", qty: 1, meals: ["Sun dinner"], costco: true },
+        { id: "impossible-ground", name: "Impossible Ground Meat", detail: "package (12 oz)", unit: "pkg", qty: 1, meals: ["Fri dinner"], costco: false },
+      ]
+    },
+    {
+      category: "Canned & Jarred Goods",
+      items: [
+        { id: "cannellini-beans", name: "Cannellini beans (canned)", detail: "can (15 oz)", unit: "can", qty: 2, meals: ["Mon lunch", "Tue dinner"], costco: false },
+        { id: "chickpeas", name: "Chickpeas (canned)", detail: "can (15 oz)", unit: "can", qty: 2, meals: ["Tue dinner"], costco: true },
+        { id: "canned-tuna", name: "Canned tuna (chunk light in water)", detail: "can (5 oz)", unit: "can", qty: 2, meals: ["Tue lunch"], costco: true },
+        { id: "crushed-tomatoes", name: "Crushed tomatoes", detail: "can (28 oz)", unit: "can", qty: 1, meals: ["Fri dinner"], costco: true },
+        { id: "kalamata-olives", name: "Kalamata olives", detail: "jar", unit: "jar", qty: 1, meals: ["Tue lunch"], costco: false },
+        { id: "capers", name: "Capers", detail: "jar (3.5 oz)", unit: "jar", qty: 1, meals: ["Mon breakfast"], costco: false },
+        { id: "salsa", name: "Salsa", detail: "jar (16 oz)", unit: "jar", qty: 1, meals: ["Thu lunch"], costco: false },
+        { id: "guac-cups", name: "Guacamole individual cups", detail: "pack (e.g., Wholly Guacamole minis)", unit: "pack", qty: 1, meals: ["Thu lunch"], costco: false },
+        { id: "tahini", name: "Tahini", detail: "jar (10 oz)", unit: "jar", qty: 1, meals: ["Fri lunch", "Sun dinner"], costco: false },
+      ]
+    },
+    {
+      category: "Dry Goods & Grains",
+      items: [
+        { id: "farro", name: "Farro (pearled)", detail: "bag (12-16 oz)", unit: "bag", qty: 1, meals: ["Mon dinner", "Fri lunch"], costco: false },
+        { id: "brown-rice", name: "Brown rice", detail: "bag", unit: "bag", qty: 1, meals: ["Thu dinner", "Sun dinner"], costco: true },
+        { id: "red-lentils", name: "Red lentils", detail: "bag (12 oz)", unit: "bag", qty: 1, meals: ["Fri lunch"], costco: false },
+        { id: "wg-spaghetti", name: "Whole grain spaghetti", detail: "box (16 oz)", unit: "box", qty: 1, meals: ["Fri dinner"], costco: false },
+        { id: "ww-tortillas", name: "Whole wheat tortillas", detail: "pack (10 ct)", unit: "pack", qty: 1, meals: ["Tue lunch", "Thu lunch"], costco: true },
+        { id: "rolled-oats", name: "Rolled oats", detail: "canister (18 oz)", unit: "canister", qty: 1, meals: ["Thu breakfast"], costco: true },
+        { id: "kodiak-cakes", name: "Kodiak Cakes Power Cakes mix", detail: "box (buttermilk)", unit: "box", qty: 1, meals: ["Tue breakfast"], costco: false },
+        { id: "hemp-seeds", name: "Hemp seeds", detail: "bag (8 oz)", unit: "bag", qty: 1, meals: ["Mon lunch"], costco: false },
+        { id: "nutritional-yeast", name: "Nutritional yeast", detail: "container (5 oz)", unit: "container", qty: 1, meals: ["Sun breakfast"], costco: false },
+      ]
+    },
+    {
+      category: "Bread & Bakery",
+      items: [
+        { id: "dkb-bread", name: "Dave's Killer Bread (whole wheat)", detail: "loaf", unit: "loaf", qty: 1, meals: ["Mon breakfast", "Wed breakfast", "Sun breakfast"], costco: true },
+      ]
+    },
+    {
+      category: "Nuts, Seeds & Nut Butters",
+      items: [
+        { id: "almond-butter", name: "Almond butter", detail: "jar (12 oz)", unit: "jar", qty: 1, meals: ["Thu breakfast"], costco: true },
+        { id: "chia-seeds", name: "Chia seeds", detail: "bag (12 oz)", unit: "bag", qty: 1, meals: ["Thu breakfast"], costco: true },
+      ]
+    },
+    {
+      category: "Oils, Vinegars & Condiments",
+      items: [
+        { id: "sesame-oil", name: "Toasted sesame oil", detail: "small bottle", unit: "bottle", qty: 1, meals: ["Thu dinner", "Sun dinner"], costco: false },
+        { id: "tamari", name: "Tamari (gluten-free soy sauce)", detail: "bottle", unit: "bottle", qty: 1, meals: ["Thu dinner", "Sun dinner"], costco: false },
+        { id: "maple-syrup", name: "Maple syrup", detail: "bottle (may have on hand)", unit: "bottle", qty: 1, meals: ["Tue breakfast", "Sun dinner"], costco: false },
+        { id: "everything-seasoning", name: "Everything bagel seasoning", detail: "jar", unit: "jar", qty: 1, meals: ["Mon breakfast"], costco: false },
+      ]
+    },
+    {
+      category: "Fermented Foods",
+      items: [
+        { id: "sauerkraut", name: "Sauerkraut (refrigerated, raw)", detail: "jar (16-24 oz)", unit: "jar", qty: 1, meals: ["Mon dinner", "Tue lunch", "Wed breakfast", "Fri dinner"], costco: false },
+        { id: "kimchi", name: "Kimchi", detail: "jar (14-16 oz)", unit: "jar", qty: 1, meals: ["Tue dinner", "Thu dinner", "Sun dinner"], costco: false },
+      ]
+    },
+  ];
+
+  // ========== WEEKLY STAPLES (default unchecked) ==========
+  var staplesData = [
+    {
+      category: "Produce / Prepared",
+      items: [
+        { id: "s-tf-green-goddess", name: "Taylor Farms Green Goddess Chopped Salad Kit", detail: "bag", unit: "bag", qty: 1, preChecked: true },
+        { id: "s-gala-apples", name: "Gala Apples", detail: "weekly staple", unit: "apples", qty: 5, preChecked: true },
+        { id: "s-blueberries", name: "Blueberries", detail: "pint (Costco overlap)", unit: "pint", qty: 1, preChecked: true },
+      ]
+    },
+    {
+      category: "Baby / Kids Food",
+      items: [
+        { id: "s-cerebelly", name: "Cerebelly Packets", detail: "agent picks rotating varieties", unit: "packets", qty: 2 },
+        { id: "s-happytot", name: "Happy Tot Stage 4 Packets", detail: "agent picks rotating varieties", unit: "packets", qty: 2 },
+      ]
+    },
+    {
+      category: "Beverages",
+      items: [
+        { id: "s-8oclock-coffee", name: "Eight O'Clock Medium Roast Coffee", detail: "bag", unit: "bag", qty: 1 },
+        { id: "s-humm-blackberry", name: "Humm Blackberry Kombucha", detail: "bottle", unit: "bottle", qty: 1 },
+        { id: "s-humm-mango", name: "Humm Mango Passionfruit Kombucha", detail: "bottle", unit: "bottle", qty: 1 },
+        { id: "s-simply-apple", name: "Simply Apple All Natural Juice", detail: "bottle", unit: "bottle", qty: 1 },
+      ]
+    },
+    {
+      category: "Breakfast / Snacks",
+      items: [
+        { id: "s-kashi-honey", name: "Kashi GO Honey Almond Flax", detail: "box", unit: "box", qty: 1 },
+        { id: "s-kashi-pb", name: "Kashi GO Peanut Butter Crunch", detail: "box", unit: "box", qty: 1 },
+        { id: "s-mush-blueberry", name: "MUSH Blueberry Overnight Oats", detail: "pack", unit: "pack", qty: 1 },
+        { id: "s-mush-pb", name: "MUSH Protein Peanut Butter Overnight Oats", detail: "pack", unit: "pack", qty: 1 },
+        { id: "s-kroger-fruit-grain", name: "Kroger Fruit & Grain Bar", detail: "box", unit: "box", qty: 1 },
+      ]
+    },
+    {
+      category: "Snacks",
+      items: [
+        { id: "s-kind-edamame", name: "KIND Dry Roasted & Salted Edamame 5oz", detail: "daily edamame snack", unit: "bag", qty: 1 },
+        { id: "s-biena-chickpeas", name: "Biena Sea Salt Chickpea Snacks 5oz", detail: "", unit: "bag", qty: 1 },
+        { id: "s-triscuit", name: "Triscuit Original Whole Grain Wheat Crackers 8.5oz", detail: "", unit: "box", qty: 1 },
+        { id: "s-triscuit-rosemary", name: "Triscuit Rosemary & Olive Oil Crackers 8.5oz", detail: "weekly staple", unit: "box", qty: 1, preChecked: true },
+        { id: "s-triscuit-dill", name: "Triscuit Dill Sea Salt & Olive Oil Crackers 8.5oz", detail: "weekly staple", unit: "box", qty: 1, preChecked: true },
+      ]
+    },
+    {
+      category: "Hummus",
+      items: [
+        { id: "s-sabra-classic", name: "Sabra Classic Hummus 10oz", detail: "plain, kid-approved", unit: "tub", qty: 1 },
+      ]
+    },
+    {
+      category: "Treats",
+      items: [
+        { id: "s-justins-pb-cups", name: "Justin's Organic Mini Dark Chocolate PB Cups", detail: "bag", unit: "bag", qty: 1 },
+        { id: "s-ps-dark-choc", name: "Private Selection 72% Dark Chocolate", detail: "bar", unit: "bar", qty: 1 },
+      ]
+    },
+    {
+      category: "Frozen Meals",
+      items: [
+        { id: "s-amys-mattar-paneer", name: "Amy's Indian Mattar Paneer Frozen Meal 10oz", detail: "", unit: "meal", qty: 1 },
+        { id: "s-hc-burrito-bowl", name: "Healthy Choice Simply Steamers Unwrapped Burrito Bowl 9oz", detail: "WARNING: check label for banned additives", unit: "meal", qty: 1 },
+        { id: "s-wymans-cherry-berry", name: "Wyman's Cherry Berry & Kale Mix Frozen Fruit 3lb", detail: "", unit: "bag", qty: 1 },
+        { id: "s-beyond-breakfast", name: "Beyond Meat Beyond Breakfast Sausage Links 8.3oz", detail: "VERIFIED clean", unit: "pack", qty: 1 },
+      ]
+    },
+    {
+      category: "Soups / Canned",
+      items: [
+        { id: "s-amys-minestrone", name: "Amy's Organic Light Sodium Minestrone Soup", detail: "can", unit: "can", qty: 1 },
+        { id: "s-amys-lentil", name: "Amy's Organic Light Sodium Lentil Soup", detail: "can", unit: "can", qty: 1 },
+        { id: "s-amys-chili", name: "Amy's Organic Light Sodium Chili", detail: "can", unit: "can", qty: 1 },
+        { id: "s-miso-cup", name: "Edward & Son Miso-Cup Instant Soup", detail: "pack", unit: "pack", qty: 1 },
+        { id: "s-st-lentil", name: "Simple Truth Organics Lentil Soup", detail: "can", unit: "can", qty: 1 },
+        { id: "s-st-lowsodium", name: "Simple Truth Organics Low Sodium Soup", detail: "can", unit: "can", qty: 1 },
+      ]
+    },
+    {
+      category: "Dairy / Refrigerated",
+      items: [
+        { id: "s-kefir-berry", name: "Lifeway Mixed Berry Kefir Drink 8oz", detail: "", unit: "bottle", qty: 1 },
+        { id: "s-kefir-peach", name: "Lifeway Peach Kefir Drink 8oz", detail: "", unit: "bottle", qty: 1 },
+        { id: "s-kefir-straw", name: "Lifeway Strawberry Kefir Drink 8oz", detail: "", unit: "bottle", qty: 1 },
+        { id: "s-kroger-butter", name: "Kroger Spreadable Butter", detail: "", unit: "tub", qty: 1 },
+        { id: "s-kitehill-vanilla", name: "Kite Hill Vanilla Unsweetened Dairy Free Yogurt 16oz", detail: "VERIFIED clean", unit: "tub", qty: 1 },
+        { id: "s-siggis-strawberry", name: "siggi's Strawberry Banana Yogurt Pouches 3.5oz 4ct", detail: "", unit: "pack", qty: 1 },
+        { id: "s-siggis-mixed", name: "siggi's Mixed Berries Yogurt Pouches 3.5oz 4ct", detail: "", unit: "pack", qty: 1 },
+        { id: "s-tillamook-cheddar", name: "Tillamook Medium Cheddar Sliced Cheese 8oz", detail: "", unit: "pack", qty: 1 },
+        { id: "s-tillamook-mexican", name: "Tillamook Mexican 4 Cheese Shredded 8oz", detail: "", unit: "pack", qty: 1 },
+      ]
+    },
+    {
+      category: "Sauces & Flavor Boosters",
+      items: [
+        { id: "s-bachans-bbq", name: "Bachan's Japanese BBQ Sauce 17oz", detail: "also at Costco", unit: "bottle", qty: 1 },
+        { id: "s-pk-cilantro-lime", name: "Primal Kitchen Cilantro Lime Dressing 8oz", detail: "VERIFIED clean", unit: "bottle", qty: 1 },
+        { id: "s-otamot-tomato", name: "Otamot Essential Tomato Sauce 19oz", detail: "organic, clean", unit: "jar", qty: 1 },
+        { id: "s-mina-harissa", name: "Mina Harissa Red Pepper Sauce (Mild) 10oz", detail: "clean, great for fish/eggs", unit: "jar", qty: 1 },
+        { id: "s-soom-choc-tahini", name: "Soom Chocolate Sesame Tahini 10oz", detail: "", unit: "jar", qty: 1 },
+        { id: "s-raos-marinara", name: "Rao's Homemade Marinara Sauce 24oz", detail: "no sugar added", unit: "jar", qty: 1 },
+        { id: "s-gffg-teriyaki", name: "Good Food For Good Teriyaki Sauce 12.5oz", detail: "may not be available at KS", unit: "bottle", qty: 1 },
+        { id: "s-chosen-mayo", name: "Chosen Foods Avocado Oil Mayo 12oz", detail: "VERIFIED clean", unit: "jar", qty: 1 },
+      ]
+    },
+    {
+      category: "Cleaning / Household",
+      items: [
+        { id: "s-dishwasher-det", name: "Kroger Dishwasher Detergent Powder", detail: "", unit: "box", qty: 1 },
+      ]
+    },
+  ];
+
+  // ========== BUILD COMBINED ITEM LOOKUPS ==========
+  var allItems = [];
+  var allStaples = [];
+  var allCombined = [];
+
+  groceryData.forEach(function(cat) {
+    cat.items.forEach(function(item) {
+      allItems.push({ id: item.id, name: item.name, detail: item.detail, unit: item.unit, qty: item.qty, meals: item.meals, costco: item.costco, category: cat.category, isStaple: false });
+    });
+  });
+
+  staplesData.forEach(function(cat) {
+    cat.items.forEach(function(item) {
+      allStaples.push({ id: item.id, name: item.name, detail: item.detail || '', unit: item.unit, qty: item.qty, category: cat.category, isStaple: true, preChecked: !!item.preChecked });
+    });
+  });
+
+  allCombined = allItems.concat(allStaples);
+
+  // ========== STATE ==========
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (!parsed.checked) parsed.checked = {};
+        if (!parsed.qty) parsed.qty = {};
+        allItems.forEach(function(item) {
+          if (parsed.checked[item.id] === undefined) parsed.checked[item.id] = true;
+          if (parsed.qty[item.id] === undefined) parsed.qty[item.id] = item.qty;
+        });
+        allStaples.forEach(function(item) {
+          if (parsed.checked[item.id] === undefined) parsed.checked[item.id] = !!item.preChecked;
+          if (parsed.qty[item.id] === undefined) parsed.qty[item.id] = item.qty;
+        });
+        return parsed;
+      }
+    } catch(e) {}
+    var state = { checked: {}, qty: {} };
+    allItems.forEach(function(item) { state.checked[item.id] = true; state.qty[item.id] = item.qty; });
+    allStaples.forEach(function(item) { state.checked[item.id] = !!item.preChecked; state.qty[item.id] = item.qty; });
+    return state;
+  }
+
+  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch(e) {} }
+  var appState = loadState();
+  var activeFilter = 'all';
+
+  function formatQty(val) { var num = parseFloat(val); return num % 1 === 0 ? num.toString() : num.toFixed(1); }
+  function getStep(item) { if (item.unit === 'lbs' || item.unit === 'lb') return 0.5; return 1; }
+
+  // ========== PRICE MAP ==========
+  var priceMap = {
+    'fresh-salmon': 10,
+    'broccoli': 2.50, 'kale': 2.50, 'carrots': 1.39, 'celery': 2.00,
+    'baby-spinach': 2.19, 'sweet-potatoes': 1.50, 'brussels-sprouts': 3.50,
+    'snap-peas': 3.00, 'bell-pepper': 1.50, 'cauliflower': 3.00,
+    'zucchini': 1.00, 'cherry-tomatoes': 3.50, 'cucumber': 1.00,
+    'red-onion': 1.00, 'mushrooms': 3.00, 'red-cabbage': 2.50,
+    'lemons': 0.60,
+    'fresh-dill': 2.00, 'parsley': 2.00, 'fresh-basil': 2.50, 'ginger': 1.50, 'garlic': 1.00,
+    'califia-soy-milk': 6.99, 'fairlife-2pct': 5.69, 'fairlife-lowfat': 5.69,
+    'lf-cream-cheese': 4.00, 'feta': 4.00, 'shredded-cheese': 3.50,
+    'tempeh': 4.99, 'impossible-ground': 7.00,
+    'cannellini-beans': 1.00, 'chickpeas': 1.00, 'canned-tuna': 1.50,
+    'crushed-tomatoes': 2.00, 'kalamata-olives': 4.00, 'capers': 4.29,
+    'salsa': 3.50, 'guac-cups': 5.00, 'tahini': 6.00,
+    'farro': 6.50, 'brown-rice': 3.00, 'red-lentils': 3.00,
+    'wg-spaghetti': 2.00, 'ww-tortillas': 3.50,
+    'rolled-oats': 4.50, 'kodiak-cakes': 6.00, 'hemp-seeds': 8.00, 'nutritional-yeast': 5.00,
+    'dkb-bread': 6.00,
+    'almond-butter': 7.00, 'chia-seeds': 4.79,
+    'sesame-oil': 4.00, 'tamari': 4.00, 'maple-syrup': 8.00, 'everything-seasoning': 3.00,
+    'sauerkraut': 5.00, 'kimchi': 7.00,
+    's-tf-green-goddess': 5.99, 's-gala-apples': 0.80, 's-blueberries': 4.00,
+    's-cerebelly': 4.00, 's-happytot': 1.69,
+    's-8oclock-coffee': 9.00,
+    's-humm-blackberry': 3.50, 's-humm-mango': 3.50, 's-simply-apple': 5.00,
+    's-kashi-honey': 5.99, 's-kashi-pb': 5.99,
+    's-mush-blueberry': 4.00, 's-mush-pb': 4.00, 's-kroger-fruit-grain': 3.50,
+    's-justins-pb-cups': 6.00, 's-ps-dark-choc': 4.00,
+    's-kind-edamame': 5.00, 's-biena-chickpeas': 5.50,
+    's-triscuit': 5.00, 's-triscuit-rosemary': 5.00, 's-triscuit-dill': 5.00,
+    's-sabra-classic': 4.50,
+    's-amys-mattar-paneer': 6.50, 's-hc-burrito-bowl': 4.50,
+    's-wymans-cherry-berry': 10.00, 's-beyond-breakfast': 7.00,
+    's-amys-minestrone': 4.00, 's-amys-lentil': 4.00, 's-amys-chili': 4.00,
+    's-miso-cup': 3.00, 's-st-lentil': 3.50, 's-st-lowsodium': 3.50,
+    's-kefir-berry': 3.00, 's-kefir-peach': 3.00, 's-kefir-straw': 3.00,
+    's-kroger-butter': 5.00, 's-kitehill-vanilla': 7.00,
+    's-siggis-strawberry': 6.00, 's-siggis-mixed': 6.00,
+    's-tillamook-cheddar': 6.50, 's-tillamook-mexican': 6.00,
+    's-bachans-bbq': 12.00, 's-pk-cilantro-lime': 8.00,
+    's-otamot-tomato': 8.00, 's-mina-harissa': 7.00,
+    's-soom-choc-tahini': 10.00, 's-raos-marinara': 8.00,
+    's-gffg-teriyaki': 9.00, 's-chosen-mayo': 8.00,
+    's-dishwasher-det': 7.00
+  };
+
+  function updateCostEstimate() {
+    var total = 0;
+    allCombined.forEach(function(item) {
+      if (!appState.checked[item.id]) return;
+      var price = priceMap[item.id] || 0;
+      var qty = appState.qty[item.id] || item.qty || 1;
+      total += price * qty;
+    });
+    var el = document.getElementById('cost-estimate');
+    var costCard = document.getElementById('cost-card');
+    if (el) el.textContent = '~$' + Math.round(total);
+    if (costCard) {
+      if (total > 250) {
+        costCard.style.borderColor = '#dc2626';
+        costCard.style.background = '#fef2f2';
+        el.style.color = '#dc2626';
+        el.insertAdjacentHTML('afterend', costCard.querySelector('.budget-warn') ? '' : '<div class="budget-warn" style="font-size:0.65rem;color:#dc2626;font-weight:600;margin-top:0.15rem;">Over $250 budget</div>');
+      } else {
+        costCard.style.borderColor = '';
+        costCard.style.background = '';
+        el.style.color = '';
+        var warn = costCard.querySelector('.budget-warn');
+        if (warn) warn.remove();
+      }
+    }
+    var el2 = document.getElementById('cost-estimate-inline');
+    if (el2) el2.textContent = '~$' + Math.round(total);
+  }
+
+  // ========== RENDER ==========
+  function buildItemHTML(item, isStaple) {
+    var checked = appState.checked[item.id];
+    var currentQty = appState.qty[item.id];
+    var step = getStep(item);
+    var badges = '';
+    if (!isStaple && item.costco) {
+      badges = '<span class="badge-costco"><svg viewBox="0 0 16 16"><path d="M8 1L2 4v4c0 4.4 2.6 7.3 6 8 3.4-.7 6-3.6 6-8V4L8 1z"/></svg>COSTCO</span>';
+    }
+    if (isStaple) badges = '<span class="badge-staple">STAPLE</span>';
+    var mealTags = '';
+    if (!isStaple && item.meals) {
+      mealTags = item.meals.map(function(m) { return '<span class="meal-ref">' + m + '</span>'; }).join('');
+    }
+    var detailStr = item.detail ? ' -- ' + item.detail : '';
+    return '' +
+      '<div class="grocery-item ' + (checked ? '' : 'unchecked') + '" data-id="' + item.id + '">' +
+        '<input type="checkbox" ' + (checked ? 'checked' : '') + ' data-id="' + item.id + '" aria-label="' + item.name + '">' +
+        '<div class="item-info">' +
+          '<div class="item-row-top">' +
+            '<div class="item-name">' + item.name + ' ' + badges + '</div>' +
+            '<div class="qty-controls">' +
+              '<button class="qty-btn qty-minus" data-id="' + item.id + '" data-step="' + step + '" aria-label="Decrease">&minus;</button>' +
+              '<input type="number" class="qty-value" data-id="' + item.id + '" value="' + formatQty(currentQty) + '" min="0" step="' + step + '">' +
+              '<button class="qty-btn qty-plus" data-id="' + item.id + '" data-step="' + step + '" aria-label="Increase">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="item-detail">' + formatQty(currentQty) + ' ' + item.unit + detailStr + '</div>' +
+          (mealTags ? '<div class="item-meals">' + mealTags + '</div>' : '') +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderCategoryList(dataArray, containerId, isStaple, filterFn) {
+    var container = document.getElementById(containerId);
+    container.innerHTML = '';
+    dataArray.forEach(function(cat) {
+      var items = cat.items;
+      if (filterFn) items = items.filter(filterFn);
+      if (items.length === 0) return;
+      var catEl = document.createElement('div');
+      catEl.className = 'grocery-category';
+      var checkedInCat = items.filter(function(i) { return appState.checked[i.id]; }).length;
+      catEl.innerHTML =
+        '<div class="category-header"><span>' + cat.category + '</span><span class="cat-count">' + checkedInCat + ' / ' + items.length + ' selected</span></div>' +
+        '<div class="category-items">' + items.map(function(item) { return buildItemHTML(item, isStaple); }).join('') + '</div>';
+      container.appendChild(catEl);
+    });
+  }
+
+  function render() {
+    var filterFn = null;
+    if (activeFilter === 'costco') filterFn = function(item) { return item.costco; };
+    if (activeFilter === 'ks-only') filterFn = function(item) { return !item.costco; };
+    renderCategoryList(groceryData, 'grocery-categories', false, filterFn);
+    renderCategoryList(staplesData, 'staples-categories', true, null);
+    updateCounter();
+  }
+
+  function updateCounter() {
+    var mealChecked = allItems.filter(function(i) { return appState.checked[i.id]; }).length;
+    var stapleChecked = allStaples.filter(function(i) { return appState.checked[i.id]; }).length;
+    document.getElementById('selected-count').textContent = mealChecked + stapleChecked;
+    document.getElementById('total-count').textContent = allItems.length + allStaples.length;
+    updateCostEstimate();
+  }
+
+  // ========== EVENT HANDLERS ==========
+  function handleCheckboxChange(e) {
+    if (e.target.type !== 'checkbox' || !e.target.dataset.id) return;
+    var id = e.target.dataset.id;
+    appState.checked[id] = e.target.checked;
+    saveState();
+    var row = e.target.closest('.grocery-item');
+    if (row) row.classList.toggle('unchecked', !e.target.checked);
+    updateCounter();
+    var catEl = row.closest('.grocery-category');
+    if (catEl) {
+      var boxes = catEl.querySelectorAll('input[type="checkbox"]');
+      var checkedCount = Array.from(boxes).filter(function(b) { return b.checked; }).length;
+      var countSpan = catEl.querySelector('.cat-count');
+      if (countSpan) countSpan.textContent = checkedCount + ' / ' + boxes.length + ' selected';
+    }
+  }
+
+  function handleQtyInput(e) {
+    if (!e.target.classList.contains('qty-value')) return;
+    var id = e.target.dataset.id;
+    var val = parseFloat(e.target.value);
+    if (!isNaN(val) && val >= 0) {
+      appState.qty[id] = val;
+      saveState();
+      updateDetailText(e.target.closest('.grocery-item'), id, val);
+    }
+  }
+
+  function handleQtyButton(e) {
+    var btn = e.target.closest('.qty-btn');
+    if (!btn) return;
+    var id = btn.dataset.id;
+    var step = parseFloat(btn.dataset.step);
+    var isMinus = btn.classList.contains('qty-minus');
+    var current = appState.qty[id] || 0;
+    var newVal = isMinus ? Math.max(0, current - step) : current + step;
+    newVal = Math.round(newVal * 10) / 10;
+    appState.qty[id] = newVal;
+    saveState();
+    var input = btn.parentElement.querySelector('.qty-value');
+    if (input) input.value = formatQty(newVal);
+    updateDetailText(btn.closest('.grocery-item'), id, newVal);
+  }
+
+  function updateDetailText(row, id, val) {
+    if (!row) return;
+    var item = allCombined.find(function(i) { return i.id === id; });
+    if (!item) return;
+    var detailEl = row.querySelector('.item-detail');
+    if (detailEl) detailEl.textContent = formatQty(val) + ' ' + item.unit + (item.detail ? ' -- ' + item.detail : '');
+  }
+
+  // Wire events
+  var groceryCont = document.getElementById('grocery-categories');
+  groceryCont.addEventListener('change', function(e) { handleCheckboxChange(e); handleQtyInput(e); });
+  groceryCont.addEventListener('input', handleQtyInput);
+  groceryCont.addEventListener('click', handleQtyButton);
+
+  var staplesCont = document.getElementById('staples-categories');
+  staplesCont.addEventListener('change', function(e) { handleCheckboxChange(e); handleQtyInput(e); });
+  staplesCont.addEventListener('input', handleQtyInput);
+  staplesCont.addEventListener('click', handleQtyButton);
+
+  document.getElementById('btn-check-all').addEventListener('click', function() {
+    allItems.forEach(function(item) { appState.checked[item.id] = true; });
+    saveState(); render();
+  });
+
+  document.getElementById('btn-uncheck-all').addEventListener('click', function() {
+    allCombined.forEach(function(item) { appState.checked[item.id] = false; });
+    saveState(); render();
+  });
+
+  document.getElementById('btn-uncheck-costco').addEventListener('click', function() {
+    allItems.forEach(function(item) { if (item.costco) appState.checked[item.id] = false; });
+    saveState(); render();
+  });
+
+  // Generate Cart List
+  document.getElementById('btn-generate').addEventListener('click', function() {
+    var output = document.getElementById('cart-output');
+    var body = document.getElementById('cart-output-body');
+    var selected = [];
+    var totalItems = 0;
+
+    groceryData.forEach(function(cat) {
+      var items = cat.items.filter(function(i) { return appState.checked[i.id]; });
+      if (items.length > 0) selected.push({ category: cat.category, items: items, section: 'meal' });
+    });
+
+    staplesData.forEach(function(cat) {
+      var items = cat.items.filter(function(i) { return appState.checked[i.id]; });
+      if (items.length > 0) selected.push({ category: cat.category + ' (staple)', items: items, section: 'staple' });
+    });
+
+    if (selected.length === 0) {
+      body.textContent = 'No items selected.';
+    } else {
+      var text = '';
+      var hasMeal = selected.some(function(s) { return s.section === 'meal'; });
+      var hasStaple = selected.some(function(s) { return s.section === 'staple'; });
+
+      if (hasMeal) {
+        text += '=== MEAL PLAN INGREDIENTS ===\n\n';
+        selected.forEach(function(cat) {
+          if (cat.section !== 'meal') return;
+          text += '--- ' + cat.category + ' ---\n';
+          cat.items.forEach(function(item) {
+            var q = appState.qty[item.id];
+            text += '  ' + item.name + ' -- ' + formatQty(q) + ' ' + item.unit + '\n';
+            totalItems++;
+          });
+          text += '\n';
+        });
+      }
+
+      if (hasStaple) {
+        text += '=== WEEKLY STAPLES ===\n\n';
+        selected.forEach(function(cat) {
+          if (cat.section !== 'staple') return;
+          text += '--- ' + cat.category + ' ---\n';
+          cat.items.forEach(function(item) {
+            var q = appState.qty[item.id];
+            text += '  ' + item.name + ' -- ' + formatQty(q) + ' ' + item.unit + '\n';
+            totalItems++;
+          });
+          text += '\n';
+        });
+      }
+
+      text += 'Total: ' + totalItems + ' items';
+      body.textContent = text;
+    }
+
+    output.classList.add('visible');
+    output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function() {
+    var text = document.getElementById('cart-output-body').textContent;
+    navigator.clipboard.writeText(text).then(function() {
+      var fb = document.getElementById('copy-feedback');
+      fb.classList.add('show');
+      setTimeout(function() { fb.classList.remove('show'); }, 2000);
+    });
+  });
+
+  document.getElementById('filter-tabs').addEventListener('click', function(e) {
+    var tab = e.target.closest('.filter-tab');
+    if (!tab) return;
+    document.querySelectorAll('.filter-tab').forEach(function(t) { t.classList.remove('active'); });
+    tab.classList.add('active');
+    activeFilter = tab.dataset.filter;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

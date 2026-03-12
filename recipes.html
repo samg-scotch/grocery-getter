@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinner Recipes - Week of March 9-15, 2026</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2d6a4f;
+    --accent-light: #e9f5ee;
+    --border: #e5e5e0;
+    --warm: #f4ede4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  header .subtitle { color: var(--muted); font-size: 0.95rem; }
+
+  .recipe-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .recipe-day {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .recipe-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .recipe-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .recipe-meta span {
+    background: var(--warm);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+  }
+
+  .recipe-section {
+    margin-bottom: 1.25rem;
+  }
+
+  .recipe-section h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .recipe-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .recipe-section ul li {
+    padding: 0.2rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .recipe-section ul li::before {
+    content: "\2022";
+    color: var(--accent);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+  }
+
+  .recipe-section ol {
+    padding-left: 1.5rem;
+  }
+
+  .recipe-section ol li {
+    padding: 0.35rem 0;
+  }
+
+  .tip {
+    background: var(--accent-light);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-top: 0.75rem;
+  }
+
+  .tip strong { font-weight: 700; }
+
+  .fermented-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  @media print {
+    .recipe-card { break-inside: avoid; page-break-inside: avoid; }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0.5rem; }
+    .recipe-card { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Dinner Recipes</h1>
+  <div class="subtitle">Week of March 9 - 15, 2026 &middot; Mediterranean Pescatarian &middot; 3 servings each</div>
+</header>
+
+<!-- ==================== MONDAY ==================== -->
+<div class="recipe-card">
+  <div class="recipe-day">Monday, March 9</div>
+  <div class="recipe-title">Lemon Herb Cod with Roasted Broccoli &amp; Farro</div>
+  <div class="recipe-meta">
+    <span>Prep: 10 min</span>
+    <span>Cook: 20 min</span>
+    <span>Total: ~30 min</span>
+    <span>~38g protein / serving</span>
+    <span>~8g fiber / serving</span>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Ingredients</h3>
+    <ul>
+      <li>1 lb cod fillets (on hand from Costco), patted dry</li>
+      <li>1 cup pearled farro, rinsed</li>
+      <li>1 large head broccoli (~1 lb), cut into florets</li>
+      <li>2 lemons (1 juiced + 1 sliced into rounds)</li>
+      <li>4 cloves garlic, minced</li>
+      <li>3 tbsp extra virgin olive oil, divided</li>
+      <li>2 tbsp fresh dill, chopped</li>
+      <li>2 tbsp flat-leaf parsley, chopped</li>
+      <li>Salt and black pepper to taste</li>
+      <li>Pinch of red pepper flakes (optional)</li>
+    </ul>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Instructions</h3>
+    <ol>
+      <li><strong>Cook the farro:</strong> Bring 3 cups salted water to a boil. Add farro, reduce to a simmer, cover, and cook 15-20 minutes until tender but chewy. Drain any excess water.</li>
+      <li><strong>Roast the broccoli:</strong> Preheat oven to 425&deg;F. Toss broccoli florets with 1 tbsp olive oil, salt, and pepper. Spread on a sheet pan in a single layer. Roast 15-18 minutes until charred at the edges.</li>
+      <li><strong>Prep the cod:</strong> While broccoli roasts, season cod fillets with salt, pepper, and half the lemon juice.</li>
+      <li><strong>Pan-sear the cod:</strong> Heat 2 tbsp olive oil in a large skillet over medium-high heat. Add cod fillets and sear 3-4 minutes per side until golden and flaky. In the last minute, add minced garlic and lemon slices to the pan.</li>
+      <li><strong>Finish the farro:</strong> Toss cooked farro with remaining lemon juice, chopped parsley, a drizzle of olive oil, salt, and pepper.</li>
+      <li><strong>Plate:</strong> Divide farro among plates, top with cod and roasted broccoli. Garnish with fresh dill and lemon slices from the pan.</li>
+    </ol>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Make extra farro -- you'll reuse it for Friday's Lentil &amp; Roasted Veggie Bowl lunch.
+  </div>
+  <div class="fermented-note">Serve with sauerkraut on the side for your daily fermented food.</div>
+</div>
+
+<!-- ==================== TUESDAY ==================== -->
+<div class="recipe-card">
+  <div class="recipe-day">Tuesday, March 10</div>
+  <div class="recipe-title">Healing Chickpea, White Bean &amp; Kale Soup + Poached Egg</div>
+  <div class="recipe-meta">
+    <span>Prep: 10 min</span>
+    <span>Cook: 25 min</span>
+    <span>Total: ~35 min</span>
+    <span>~30g protein / serving</span>
+    <span>~12g fiber / serving</span>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Ingredients</h3>
+    <ul>
+      <li>2 cans (15 oz each) chickpeas, drained and rinsed</li>
+      <li>1 can (15 oz) cannellini beans, drained and rinsed</li>
+      <li>1 large bunch kale (lacinato or curly), stems removed, roughly chopped</li>
+      <li>3 carrots, peeled and diced</li>
+      <li>3 stalks celery, diced</li>
+      <li>1 yellow onion, diced</li>
+      <li>5 cloves garlic, minced</li>
+      <li>1-inch knob fresh ginger, grated</li>
+      <li>1 tsp ground turmeric</li>
+      <li>6 cups vegetable broth (or water + bouillon)</li>
+      <li>Juice of 1 lemon</li>
+      <li>3 tbsp extra virgin olive oil</li>
+      <li>3 eggs (for poaching, one per serving)</li>
+      <li>Salt, pepper, red pepper flakes to taste</li>
+    </ul>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Instructions</h3>
+    <ol>
+      <li><strong>Saut&eacute; aromatics:</strong> Heat olive oil in a large pot or Dutch oven over medium heat. Add onion, carrots, and celery. Cook 5 minutes until softened.</li>
+      <li><strong>Add spices:</strong> Add garlic, ginger, and turmeric. Stir for 1 minute until fragrant.</li>
+      <li><strong>Build the soup:</strong> Add chickpeas, cannellini beans, and broth. Bring to a boil, then reduce to a simmer. Cook 15 minutes.</li>
+      <li><strong>Add kale:</strong> Stir in chopped kale. Cook 3-4 minutes until wilted and tender.</li>
+      <li><strong>Season:</strong> Add lemon juice, salt, pepper, and red pepper flakes. Taste and adjust.</li>
+      <li><strong>Poach the eggs:</strong> Crack eggs directly into simmering soup (make small wells with a spoon first). Cover and cook 4-5 minutes until whites are set but yolks are still runny. Or poach separately in a small pot of simmering water with a splash of vinegar.</li>
+      <li><strong>Serve:</strong> Ladle soup into bowls, place a poached egg on top, drizzle with olive oil.</li>
+    </ol>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> This makes a big batch -- save leftovers for Wednesday lunch. The soup gets even better the next day. Freeze extra portions if desired.
+  </div>
+  <div class="fermented-note">Serve with kimchi on the side.</div>
+</div>
+
+<!-- ==================== WEDNESDAY ==================== -->
+<div class="recipe-card">
+  <div class="recipe-day">Wednesday, March 11</div>
+  <div class="recipe-title">Sheet Pan Salmon with Roasted Sweet Potatoes &amp; Brussels Sprouts</div>
+  <div class="recipe-meta">
+    <span>Prep: 10 min</span>
+    <span>Cook: 20 min</span>
+    <span>Total: ~30 min</span>
+    <span>~38g protein / serving</span>
+    <span>~8g fiber / serving</span>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Ingredients</h3>
+    <ul>
+      <li>1.5 lbs fresh salmon fillets, skin-on, cut into 3 portions</li>
+      <li>3 medium sweet potatoes, peeled and cut into 3/4-inch cubes</li>
+      <li>12 oz Brussels sprouts, trimmed and halved</li>
+      <li>4 cloves garlic, minced</li>
+      <li>1 lemon, juiced + zested</li>
+      <li>3 tbsp extra virgin olive oil, divided</li>
+      <li>1 tsp dried oregano</li>
+      <li>1 tsp dried thyme</li>
+      <li>Salt and black pepper to taste</li>
+    </ul>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Instructions</h3>
+    <ol>
+      <li><strong>Preheat oven</strong> to 425&deg;F. Line a large sheet pan with parchment paper.</li>
+      <li><strong>Roast the veggies first:</strong> Toss sweet potato cubes and Brussels sprouts with 2 tbsp olive oil, garlic, oregano, thyme, salt, and pepper. Spread in a single layer on the sheet pan. Roast 15 minutes.</li>
+      <li><strong>Prep the salmon:</strong> While veggies roast, pat salmon dry. Season with salt, pepper, lemon zest, and a drizzle of olive oil.</li>
+      <li><strong>Add salmon to the pan:</strong> After 15 minutes, push veggies to the sides and place salmon fillets skin-side down in the center. Return to oven for 12-15 minutes until salmon flakes easily with a fork (internal temp 145&deg;F).</li>
+      <li><strong>Finish:</strong> Squeeze lemon juice over everything. Serve directly from the sheet pan.</li>
+    </ol>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Start the sweet potatoes a few minutes before the Brussels sprouts if your cubes are large -- they take slightly longer. Use pre-cut frozen Brussels sprouts to save prep time.
+  </div>
+  <div class="fermented-note">Serve with kimchi on the side.</div>
+</div>
+
+<!-- ==================== THURSDAY ==================== -->
+<div class="recipe-card">
+  <div class="recipe-day">Thursday, March 12</div>
+  <div class="recipe-title">Shrimp Stir-Fry with Sesame Ginger Vegetables &amp; Brown Rice</div>
+  <div class="recipe-meta">
+    <span>Prep: 10 min</span>
+    <span>Cook: 10 min</span>
+    <span>Total: ~20 min</span>
+    <span>~32g protein / serving</span>
+    <span>~6g fiber / serving</span>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Ingredients</h3>
+    <ul>
+      <li>1 lb frozen shrimp (on hand), thawed, peeled, and deveined</li>
+      <li>1.5 cups brown rice (or use microwaveable rice pouches)</li>
+      <li>8 oz sugar snap peas, trimmed</li>
+      <li>2 bell peppers (any color), thinly sliced</li>
+      <li>2 carrots, cut into thin matchsticks or coins</li>
+      <li>4 cloves garlic, minced</li>
+      <li>1-inch knob fresh ginger, grated</li>
+      <li>2 tbsp toasted sesame oil</li>
+      <li>3 tbsp tamari (gluten-free soy sauce)</li>
+      <li>1 tbsp honey</li>
+      <li>1 tbsp rice vinegar (if on hand)</li>
+      <li>Sesame seeds for garnish</li>
+      <li>Sliced scallions for garnish (optional)</li>
+    </ul>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Instructions</h3>
+    <ol>
+      <li><strong>Cook the rice:</strong> Prepare brown rice according to package directions (or microwave pouches). Keep warm.</li>
+      <li><strong>Make the sauce:</strong> Whisk together tamari, honey, rice vinegar (if using), and half the sesame oil. Set aside.</li>
+      <li><strong>Cook the shrimp:</strong> Heat 1 tbsp sesame oil in a large wok or skillet over high heat. Add shrimp in a single layer. Sear 2 minutes per side until pink and curled. Remove to a plate.</li>
+      <li><strong>Stir-fry the veggies:</strong> In the same wok, add carrots first (they take longest). Cook 2 minutes. Add snap peas and bell peppers. Stir-fry 2-3 minutes until crisp-tender.</li>
+      <li><strong>Combine:</strong> Add garlic and ginger, stir 30 seconds. Return shrimp to the wok. Pour sauce over everything and toss to coat. Cook 1 minute until heated through.</li>
+      <li><strong>Serve:</strong> Divide rice among bowls, top with stir-fry. Sprinkle with sesame seeds.</li>
+    </ol>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Thaw shrimp quickly by placing in a colander under cold running water for 5 minutes. Pre-cut veggies from the store save even more time.
+  </div>
+  <div class="fermented-note">Serve with kimchi on the side.</div>
+</div>
+
+<!-- ==================== FRIDAY ==================== -->
+<div class="recipe-card">
+  <div class="recipe-day">Friday, March 13</div>
+  <div class="recipe-title">Impossible Meat Bolognese with Whole Grain Pasta</div>
+  <div class="recipe-meta">
+    <span>Prep: 10 min</span>
+    <span>Cook: 20 min</span>
+    <span>Total: ~30 min</span>
+    <span>~34g protein / serving</span>
+    <span>~8g fiber / serving</span>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Ingredients</h3>
+    <ul>
+      <li>12 oz Impossible Ground Meat</li>
+      <li>16 oz whole grain spaghetti</li>
+      <li>1 can (28 oz) crushed tomatoes</li>
+      <li>4 cloves garlic, minced</li>
+      <li>1 medium onion, finely diced</li>
+      <li>2 medium zucchini, diced (roasted on the side)</li>
+      <li>2 tbsp extra virgin olive oil, divided</li>
+      <li>1 tsp dried oregano</li>
+      <li>1 tsp dried basil (or a handful of fresh basil)</li>
+      <li>Pinch of red pepper flakes</li>
+      <li>Salt and black pepper to taste</li>
+      <li>Fresh basil leaves for garnish</li>
+      <li>Parmesan cheese for serving (optional)</li>
+    </ul>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Instructions</h3>
+    <ol>
+      <li><strong>Roast the zucchini:</strong> Preheat oven to 425&deg;F. Toss diced zucchini with 1 tbsp olive oil, salt, and pepper. Spread on a sheet pan and roast 15-18 minutes until golden.</li>
+      <li><strong>Cook the pasta:</strong> Bring a large pot of salted water to a boil. Cook spaghetti according to package directions. Reserve 1/2 cup pasta water before draining.</li>
+      <li><strong>Brown the Impossible Meat:</strong> Heat 1 tbsp olive oil in a large skillet over medium-high heat. Crumble in Impossible Ground and cook 4-5 minutes, breaking into small pieces, until browned.</li>
+      <li><strong>Build the sauce:</strong> Add diced onion to the skillet. Cook 3 minutes. Add garlic, oregano, dried basil, and red pepper flakes. Stir 1 minute.</li>
+      <li><strong>Simmer:</strong> Pour in crushed tomatoes. Stir to combine. Reduce heat to medium-low and simmer 10-12 minutes, stirring occasionally. Season with salt and pepper.</li>
+      <li><strong>Combine:</strong> Toss drained pasta with the bolognese sauce. Add a splash of reserved pasta water if needed to loosen.</li>
+      <li><strong>Serve:</strong> Plate pasta, top with roasted zucchini, fresh basil leaves, and grated parmesan if desired.</li>
+    </ol>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Impossible Meat browns best when you let it sit undisturbed for a minute before breaking it up -- this builds a nice crust. Kid-friendly meal -- serve zucchini on the side for picky eaters.
+  </div>
+  <div class="fermented-note">Serve with sauerkraut on the side.</div>
+</div>
+
+<!-- ==================== SUNDAY ==================== -->
+<div class="recipe-card">
+  <div class="recipe-day">Sunday, March 15</div>
+  <div class="recipe-title">Crispy Baked Tempeh Bowls</div>
+  <div class="recipe-meta">
+    <span>Prep: 15 min</span>
+    <span>Cook: 20 min</span>
+    <span>Total: ~35 min</span>
+    <span>~34g protein / serving</span>
+    <span>~10g fiber / serving</span>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Ingredients</h3>
+    <ul>
+      <li>8 oz tempeh, sliced into 1/4-inch strips or cubes</li>
+      <li>1.5 cups brown rice</li>
+      <li>1 large head broccoli, cut into florets</li>
+      <li>1/2 small red cabbage, thinly sliced (for quick-pickling)</li>
+
+      <li><strong>Tempeh Marinade:</strong></li>
+      <li>3 tbsp tamari</li>
+      <li>1 tbsp maple syrup</li>
+      <li>3 cloves garlic, minced</li>
+      <li>1 tbsp toasted sesame oil</li>
+
+      <li><strong>Sesame-Ginger Drizzle:</strong></li>
+      <li>2 tbsp tahini</li>
+      <li>1 tbsp tamari</li>
+      <li>1 tsp grated fresh ginger</li>
+      <li>1 tsp toasted sesame oil</li>
+      <li>1 tsp honey</li>
+      <li>2-3 tbsp warm water (to thin)</li>
+      <li>Juice of half a lemon</li>
+
+      <li><strong>Quick-Pickled Cabbage:</strong></li>
+      <li>1/4 cup rice vinegar or apple cider vinegar</li>
+      <li>1 tsp sugar</li>
+      <li>1/2 tsp salt</li>
+    </ul>
+  </div>
+
+  <div class="recipe-section">
+    <h3>Instructions</h3>
+    <ol>
+      <li><strong>Quick-pickle the cabbage:</strong> Toss sliced red cabbage with vinegar, sugar, and salt in a bowl. Let sit while you prep everything else (at least 15-20 minutes). Toss occasionally.</li>
+      <li><strong>Marinate the tempeh:</strong> Whisk together tamari, maple syrup, garlic, and sesame oil. Toss tempeh pieces in the marinade. Let sit at least 10 minutes (or while the rice cooks).</li>
+      <li><strong>Cook the rice:</strong> Prepare brown rice according to package directions.</li>
+      <li><strong>Bake the tempeh:</strong> Preheat oven to 400&deg;F. Line a sheet pan with parchment. Arrange marinated tempeh in a single layer, reserving excess marinade. Bake 10 minutes, flip, brush with remaining marinade, bake 8-10 more minutes until crispy and caramelized.</li>
+      <li><strong>Steam the broccoli:</strong> Steam broccoli florets 4-5 minutes until bright green and tender-crisp. (Or roast alongside the tempeh for the last 12 minutes.)</li>
+      <li><strong>Make the drizzle:</strong> Whisk together tahini, tamari, ginger, sesame oil, honey, and lemon juice. Add warm water 1 tbsp at a time until pourable.</li>
+      <li><strong>Assemble bowls:</strong> Divide rice among bowls. Top with crispy tempeh, steamed broccoli, and pickled red cabbage. Drizzle generously with sesame-ginger sauce. Top with kimchi.</li>
+    </ol>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Steam the tempeh for 10 minutes before marinating to reduce bitterness (optional but recommended). The pickled cabbage can be made up to 3 days ahead and stored in the fridge.
+  </div>
+  <div class="fermented-note">Pickled cabbage counts as fermented! Add kimchi for extra probiotic power.</div>
+</div>
+
+<footer>
+  Generated March 8, 2026 &middot; Grocery Getter &middot; Week of March 9 - 15, 2026
+</footer>
+
+</body>
+</html>
